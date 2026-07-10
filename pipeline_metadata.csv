@@ -1,0 +1,13 @@
+stage,order,name,system,kind,hours_since_refresh,sla_hours,failed,final
+source,1,SEC_HOLDINGS,SEC EDGAR,,2,24,false,false
+source,2,PRICING_MKT,Bloomberg,,1,6,false,false
+source,3,BENCHMARKS,MSCI,,9,24,false,false
+source,4,CUSTODY_TXN,State Street,,30,24,false,false
+source,5,SECURITY_MASTER,IDC Golden,,5,12,false,false
+source,6,FX_RATES,Refinitiv,,0.4,6,false,false
+source,7,ENTITY_REF,Internal MDM,,0,48,true,false
+merged,8,HOLDINGS_UNIFIED,,MERGE · 7 sources → 1,3,24,false,false
+transform,9,STG_POSITIONS,,Staging,3,24,false,false
+transform,10,INT_ENRICHED,,Intermediate,4,24,false,false
+transform,11,INT_RISK_METRICS,,Intermediate,28,24,false,false
+transform,12,MART_PORTFOLIO,,Final mart,31,24,false,true
